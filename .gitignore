@@ -1,0 +1,10 @@
+node_modules/
+chat.db
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+public/uploads/
+.env
+.DS_Store
+Thumbs.db

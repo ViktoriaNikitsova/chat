@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <main id="appMain" class="app-main auth-mode">
+      <section id="authView" class="auth-shell">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h1>Chat</h1>
+            <div class="subtitle">Обновлённая версия mini-Chat</div>
+          </div>
+
+          <div id="loginPage">
+            <h2 class="section-title">Вход в аккаунт</h2>
+
+            <div class="field">
+              <label for="loginName">Имя пользователя</label>
+              <input id="loginName" type="text" placeholder="Введите имя пользователя" />
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Пароль</label>
+              <input id="loginPassword" type="password" placeholder="Введите пароль" />
+            </div>
+
+            <button id="loginBtn" class="primary-big-btn">Войти</button>
+
+            <div class="auth-links">
+              <button id="openRegisterBtn" class="small-secondary-btn">Регистрация</button>
+              <button id="openRecoveryBtn" class="small-secondary-btn">Забыли пароль?</button>
+            </div>
+          </div>
+
+          <div id="registerPage" class="hidden">
+            <h2 class="section-title">Регистрация</h2>
+
+            <div class="field">
+              <label for="registerName">Имя пользователя</label>
+              <input id="registerName" type="text" placeholder="Придумайте имя пользователя" />
+            </div>
+
+            <div class="field">
+              <label for="registerPassword">Пароль</label>
+              <input id="registerPassword" type="password" placeholder="Придумайте пароль" />
+            </div>
+
+            <div class="field">
+              <label for="secretQuestion">Секретный вопрос</label>
+              <select id="secretQuestion"></select>
+            </div>
+
+            <div class="field">
+              <label for="secretAnswer">Ответ на секретный вопрос</label>
+              <input id="secretAnswer" type="text" placeholder="Введите ответ" />
+            </div>
+
+            <div class="row">
+              <button id="registerBtn" class="primary-btn">Зарегистрироваться</button>
+              <button id="backToLoginFromRegisterBtn" class="secondary-btn">Назад</button>
+            </div>
+          </div>
+
+          <div id="recoveryPage" class="hidden">
+            <h2 class="section-title">Восстановление пароля</h2>
+
+            <div class="field">
+              <label for="recoverName">Имя пользователя</label>
+              <input id="recoverName" type="text" placeholder="Введите имя пользователя" />
+            </div>
+
+            <div class="field">
+              <label for="recoverQuestion">Секретный вопрос</label>
+              <input id="recoverQuestion" type="text" readonly placeholder="Появится автоматически" />
+            </div>
+
+            <div class="field">
+              <label for="recoverAnswer">Ответ</label>
+              <input id="recoverAnswer" type="text" placeholder="Введите ответ" />
+            </div>
+
+            <div class="field">
+              <label for="recoverPassword">Новый пароль</label>
+              <input id="recoverPassword" type="password" placeholder="Введите новый пароль" />
+            </div>
+
+            <div class="row">
+              <button id="recoverBtn" class="primary-btn">Сменить пароль</button>
+              <button id="backToLoginFromRecoveryBtn" class="secondary-btn">Назад</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatView" class="chat-shell hidden">
+        <div class="chat-card">
+          <div class="chat-topbar">
+            <div class="profile-pill">
+              <img id="currentAvatar" class="current-avatar clickable-avatar" src="" alt="avatar" />
+              <div class="user-badge">
+                Пользователь: <strong id="currentUser"></strong>
+              </div>
+            </div>
+
+            <div class="topbar-actions">
+              <button id="openChatTabBtn" class="secondary-btn active-tab-btn">Чат</button>
+              <button id="openProfileTabBtn" class="secondary-btn">Профиль</button>
+              <button id="changeUserBtn" class="secondary-btn">Сменить имя</button>
+              <button id="clearUserBtn" class="secondary-btn">Выйти</button>
+            </div>
+          </div>
+
+          <div id="chatTab" class="chat-tab">
+            <div class="chat-controls">
+              <div class="field compact-field room-field">
+                <label for="roomSelect">Комната</label>
+                <select id="roomSelect">
+                  <option value="Флуд">Флуд</option>
+                  <option value="Важное">Важное</option>
+                  <option value="Рабочий чат">Рабочий чат</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="log" class="chat-log"></div>
+
+            <div class="composer-panel">
+              <div class="upload-row">
+                <label class="mini-upload-label" for="imageInput">Изображение</label>
+                <input id="imageInput" class="compact-file-input" type="file" accept="image/*" />
+                <button id="sendImageBtn" class="primary-btn small-action-btn">Отправить изображение</button>
+              </div>
+
+              <div class="message-row">
+                <input id="text" type="text" placeholder="Введите сообщение" />
+                <button id="send" class="primary-btn message-send-btn">Отправить</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="profileTab" class="profile-tab hidden">
+            <div class="profile-layout">
+              <div class="profile-avatar-card">
+                <img id="profileAvatarPreview" class="profile-avatar-large clickable-avatar" src="" alt="avatar" />
+                <div class="profile-name-block">
+                  <div class="profile-name-label">Ваш профиль</div>
+                  <div id="profileUsername" class="profile-username"></div>
+                </div>
+              </div>
+
+              <div class="profile-settings-card">
+                <h3 class="profile-section-title">Изменить аватар</h3>
+
+                <div class="upload-row">
+                  <input id="avatarInput" class="compact-file-input" type="file" accept="image/*" />
+                  <button id="uploadAvatarBtn" class="primary-btn small-action-btn">Сохранить аватар</button>
+                </div>
+
+                <div class="profile-hint">
+                  Нажмите на аватар, чтобы посмотреть его крупнее.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="avatarModal" class="avatar-modal hidden">
+    <div class="avatar-modal-backdrop" id="avatarModalBackdrop"></div>
+    <div class="avatar-modal-content">
+      <button id="closeAvatarModalBtn" class="avatar-modal-close">×</button>
+      <img id="avatarModalImage" class="avatar-modal-image" src="" alt="avatar-large" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
